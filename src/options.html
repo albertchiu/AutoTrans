@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoTrans 設定</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input, select, textarea { width: 100%; padding: 8px; margin-top: 6px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 10px 14px; font-size: 14px; }
+    .hint { margin-top: 8px; color: #555; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>AutoTrans 設定</h1>
+
+  <label for="endpoint">OpenAI-compatible Endpoint</label>
+  <input id="endpoint" type="url" placeholder="http://llm.example.com.tw/v1/chat/completions" />
+
+  <label for="apiKey">API Key</label>
+  <input id="apiKey" type="password" placeholder="輸入 API Key" />
+
+  <label for="targetLanguage">目標語言</label>
+  <select id="targetLanguage">
+    <option value="Chinese">中文</option>
+    <option value="English">English</option>
+    <option value="Japanese">日本語</option>
+    <option value="Korean">한국어</option>
+    <option value="Spanish">Español</option>
+  </select>
+
+  <label for="model">預設模型</label>
+  <input id="model" type="text" placeholder="openai/gpt-oss-120b" />
+<!--
+  <label style="display: flex; align-items: center; margin-top: 12px;">
+    <input id="debugMode" type="checkbox" style="width: auto; margin: 0 8px 0 0;" />
+    啟用 Debug Log（顯示 API 互動狀態）
+  </label>
+-->
+  <button id="saveBtn">儲存設定</button>
+  <div class="hint">請先填寫 endpoint 和 API key，再回到分頁按「翻譯整頁」。</div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoTrans</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; width: 320px; margin: 0; padding: 14px; }
+    h1 { margin: 0 0 10px; font-size: 17px; }
+
+    /* ---- 翻譯器區塊 ---- */
+    .trans-section { border: 1px solid #ddd; border-radius: 8px; padding: 10px; background: #fafafa; }
+    .lang-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .lang-label { font-size: 12px; font-weight: bold; color: #444; }
+    .swap-btn {
+      background: none; border: 1px solid #bbb; border-radius: 4px;
+      padding: 2px 10px; cursor: pointer; font-size: 14px; color: #555;
+      line-height: 1.4;
+    }
+    .swap-btn:hover { background: #eee; }
+    textarea {
+      width: 100%; padding: 7px 8px; font-size: 13px; font-family: inherit;
+      border: 1px solid #ccc; border-radius: 6px; resize: vertical;
+    }
+    #sourceText { height: 72px; }
+    #targetText { height: 72px; background: #f2f2f2; color: #333; margin-top: 6px; }
+    .trans-text-btn {
+      width: 100%; margin-top: 7px; padding: 7px;
+      background: #1a73e8; color: white; border: none;
+      border-radius: 6px; font-size: 13px; cursor: pointer;
+    }
+    .trans-text-btn:hover { background: #1558b0; }
+    .trans-text-btn:disabled { background: #90b8f0; cursor: default; }
+
+    /* ---- 分隔線與下方按鈕 ---- */
+    hr { border: none; border-top: 1px solid #eee; margin: 11px 0; }
+    .page-btn {
+      width: 100%; padding: 9px; margin-top: 8px;
+      font-size: 14px; cursor: pointer; border: 1px solid #ccc;
+      border-radius: 6px; background: white;
+    }
+    .page-btn:hover { background: #f5f5f5; }
+    .status { margin-top: 10px; font-size: 13px; color: #333; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <h1>AutoTrans</h1>
+
+  <!-- 雙 textbox 翻譯區 -->
+  <div class="trans-section">
+    <div class="lang-bar">
+      <span class="lang-label" id="srcLang">中文</span>
+      <button class="swap-btn" id="swapBtn" title="切換方向">⇄</button>
+      <span class="lang-label" id="tgtLang">英文</span>
+    </div>
+    <textarea id="sourceText" placeholder="輸入要翻譯的文字..."></textarea>
+    <button class="trans-text-btn" id="transTextBtn">翻譯</button>
+    <textarea id="targetText" readonly placeholder="翻譯結果顯示於此"></textarea>
+  </div>
+
+  <hr />
+
+  <button class="page-btn" id="translateBtn">翻譯整頁</button>
+  <button class="page-btn" id="openOptionsBtn" type="button">設定 API</button>
+  <div class="status" id="status"></div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
